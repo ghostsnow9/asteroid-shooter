@@ -4,3 +4,5 @@ function isPath(gx,gy){for(let i=0;i<path.length-1;i++){const[a,b]=path[i],[c,d]
 cv.onclick=e=>{const r=cv.getBoundingClientRect(),gx=Math.floor((e.clientX-r.left)/60),gy=Math.floor((e.clientY-r.top)/60),t=document.getElementById("tw").value;if(isPath(gx,gy)||towers.some(x=>x.gx===gx&&x.gy===gy)||gold<cost[t])return;gold-=cost[t];towers.push({gx,gy,t,cd:0});hud();};
 document.getElementById("go").onclick=()=>{wv++;spQ+=5+wv*2;hud();};
 function hud(){document.getElementById("gd").textContent=gold;document.getElementById("hp").textContent=hp;document.getElementById("wv").textContent=wv;}
+function loop(){cx.fillStyle="#0b1012";cx.fillRect(0,0,720,420);for(let y=0;y<7;y++)for(let x=0;x<12;x++){cx.fillStyle=isPath(x,y)?"#26343c":"#141d22";cx.fillRect(x*60+1,y*60+1,58,58);}
+if(spQ>0){spT--;if(spT<=0){enemies.push({pi:0,x:30,y:210,hp:20+wv*12,max:20+wv*12,sp:1.2+wv*0.08,slow:0});spQ--;spT=38;}}
