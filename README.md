@@ -16,7 +16,7 @@ game.js
 features:
 
 720x420 canvas grid
-three tower types: bolt, frost, mortar
+three power types: bolt, frost, mortar
 wave spawner and hud
 preset data support
 
